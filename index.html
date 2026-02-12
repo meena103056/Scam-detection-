@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Scam Detector</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            font-family: Arial;
+            text-align: center;
+            color: white;
+            padding: 40px;
+        }
+
+        textarea {
+            width: 80%;
+            height: 100px;
+            border-radius: 10px;
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            background: #00ffcc;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🛡️ AI Social Media Scam Detector</h1>
+
+<textarea id="message" placeholder="Enter social media message..."></textarea>
+<br>
+<button onclick="detectScam()">Check Message</button>
+
+<div id="result"></div>
+
+<script>
+    const highRisk = ["lottery","winner","prize","bank","otp","urgent","click","password","claim","free","money"];
+    const mediumRisk = ["offer","limited","bonus","congratulations","selected"];
+
+    function detectScam() {
+        let message = document.getElementById("message").value.toLowerCase();
+        let score = 0;
+
+        highRisk.forEach(word => {
+            if(message.includes(word)) score += 15;
+        });
+
+        mediumRisk.forEach(word => {
+            if(message.includes(word)) score += 8;
+        });
+
+        if(score > 100) score = 100;
+
+        let resultText = "";
+
+        if(score >= 60){
+            resultText = "🚨 HIGH RISK SCAM (" + score + "%)";
+        } else if(score >= 30){
+            resultText = "⚠️ SUSPICIOUS MESSAGE (" + score + "%)";
+        } else {
+            resultText = "✅ SAFE MESSAGE (" + score + "%)";
+        }
+
+        document.getElementById("result").innerHTML = resultText;
+    }
+</script>
+
+</body>
+</html>
